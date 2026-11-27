@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simustream Privacy Policy</title>
+    <meta
+      name="description"
+      content="Privacy policy for the Simustream watch-together playback synchronization extension."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        background: #181a1d;
+        color: #f6f3ec;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #181a1d;
+      }
+      header {
+        border-bottom: 1px solid #3b4045;
+      }
+      header div,
+      main,
+      footer {
+        width: min(100% - 40px, 760px);
+        margin-inline: auto;
+      }
+      header div {
+        padding: 32px 0 28px;
+      }
+      .brand {
+        color: #72d7a2;
+        font-size: 14px;
+        font-weight: 750;
+      }
+      h1 {
+        margin: 8px 0 8px;
+        font-size: clamp(32px, 8vw, 52px);
+        line-height: 1.05;
+      }
+      .meta {
+        margin: 0;
+        color: #a9adb2;
+      }
+      main {
+        padding: 34px 0 48px;
+      }
+      h2 {
+        margin: 36px 0 10px;
+        font-size: 21px;
+      }
+      p,
+      li,
+      td,
+      th {
+        color: #d4d1ca;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      code {
+        color: #ff968e;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: #72d7a2;
+      }
+      .summary {
+        border-left: 3px solid #ff6b5f;
+        padding: 2px 0 2px 18px;
+        font-size: 18px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #3b4045;
+        padding: 8px 10px 8px 0;
+        text-align: left;
+        vertical-align: top;
+        font-size: 15px;
+      }
+      th {
+        color: #f6f3ec;
+        font-weight: 650;
+      }
+      footer {
+        border-top: 1px solid #3b4045;
+        padding: 24px 0 40px;
+        color: #a9adb2;
+      }
+      @media (max-width: 520px) {
+        header div,
+        main,
+        footer {
+          width: min(100% - 28px, 760px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand">Simustream</div>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective November 25, 2026 · Version 0.4.0 and later</p>
+      </div>
+    </header>
+    <main>
+      <p class="summary">
+        Simustream keeps video playback in sync between people watching the same title, each on
+        their own streaming account. It sends small, encrypted playback-control messages between the
+        browsers in a room and never sends video or audio. It has no accounts, analytics,
+        advertising, or server operated by the publisher. Room messages are carried by free public
+        relays run by third parties.
+      </p>
+
+      <h2>Summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Who</th>
+              <th>Can see</th>
+              <th>Cannot see</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>People in your room</td>
+              <td>
+                Your display name, what the room is watching, playback position, play/pause state,
+                speed, buffering state, room settings, a latency figure
+              </td>
+              <td>Your IP address, account, cookies, credentials, other browsing</td>
+            </tr>
+            <tr>
+              <td>Relay operators</td>
+              <td>
+                Your IP address, when and how long you are connected, an opaque room topic ID, the
+                size and timing of encrypted messages
+              </td>
+              <td>Your name, what you watch, positions, who is in your room, message contents</td>
+            </tr>
+            <tr>
+              <td>The Simustream publisher</td>
+              <td>Nothing. There is no Simustream server, analytics or telemetry</td>
+              <td>Everything</td>
+            </tr>
+            <tr>
+              <td>The streaming service</td>
+              <td>
+                Nothing from Simustream (your ordinary use of the service is between you and it)
+              </td>
+              <td>The room code, the room, its members</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Data stored on your device</h2>
+      <p>
+        In <code>chrome.storage.local</code> (kept until you remove the extension or clear its
+        data):
+      </p>
+      <ul>
+        <li>Which version of the in-extension data notice you accepted.</li>
+        <li>Your chosen display name (up to 32 characters).</li>
+        <li>Whether the panel was open, so it reopens the same way.</li>
+        <li>
+          The room settings you last chose as a host (who may control playback, what happens when
+          someone buffers, auto-skip, and whether viewers may pick their own audio language), so
+          that the next room you start begins the same way.
+        </li>
+        <li>
+          Two yes/no flags: whether a room is currently active, and whether an invite is waiting to
+          be picked up. They contain no room code, title or name, and exist so that ordinary pages
+          on supported sites do not have to wake the extension to find out that nothing is going on.
+        </li>
+      </ul>
+      <p>
+        In <code>chrome.storage.session</code> (held in memory by the browser and cleared when the
+        browser closes):
+      </p>
+      <ul>
+        <li>
+          The active room: its room code, your session signing key, the participant list, room
+          settings and the last agreed playback state. This lets the room continue if the browser
+          restarts the extension's background process. It is deleted when you leave the room, and a
+          saved room more than five minutes old is not resumed.
+        </li>
+        <li>
+          An invite code that arrived with a page, kept per tab only until that tab's panel picks it
+          up or the tab is closed.
+        </li>
+        <li>The diagnostic log, described next.</li>
+      </ul>
+
+      <h2>The diagnostic log</h2>
+      <p>
+        So that a fault can be understood afterwards, Simustream keeps a running record of what
+        happened in your browser while you were in a room: the events of the video player and its
+        positions, the identifier of what was playing, what the room asked for and what was done
+        about it, the room's settings, whether you had clicked or pressed a key on the page in the
+        seconds before a change (never which key or where), and, when a player stopped, what the
+        page calls the elements lying over it and whether the tab was visible. It contains no
+        display names, no room code and no keys; participants appear as the first six characters of
+        their random session ID.
+      </p>
+      <p>
+        The record is held in the browser's memory only (<code>chrome.storage.session</code>),
+        limited to about the last 8,000 entries, and is discarded when the browser closes.
+        Simustream never transmits it to anyone: not to the publisher, not to room members, not to
+        relays. It leaves your device only if you press <strong>Save diagnostic log</strong> in the
+        panel, which saves it as a file on your computer, and then pass that file on yourself. The
+        file is plain text and can be read before it is shared.
+      </p>
+
+      <h2>Data shared with people in your room</h2>
+      <p>
+        While you are in a room, Simustream sends the following to the other members of that room,
+        and only to them:
+      </p>
+      <ul>
+        <li>
+          Your display name and a random participant ID (a public key created fresh for each room
+          session).
+        </li>
+        <li>
+          The streaming service and the identifier of the title or episode being watched. For most
+          services this is the service's own content ID; for services Simustream identifies by page
+          address, it is the path of the watch page's URL (without query parameters other than a few
+          identifying ones, and never the room code).
+        </li>
+        <li>
+          Playback position, play/pause state, playback speed, and whether you are buffering or
+          watching an ad.
+        </li>
+        <li>
+          Control requests (play, pause, seek, speed, title change), room settings, presence,
+          clock-synchronization samples and round-trip times.
+        </li>
+        <li>Protocol errors needed to reject invalid, stale or unauthorized requests.</li>
+      </ul>
+      <p>
+        Audio and subtitle selections, streaming-service credentials, cookies, payment information
+        and unrelated browsing history are not included. On Crunchyroll, where every audio language
+        of an episode has an identifier of its own, the identifier of what the room is watching is
+        that of the host's version; another viewer's choice of language stays in their own browser.
+        Room members do not learn each other's IP addresses through Simustream.
+      </p>
+      <p>
+        Anyone who has the room code (or an invite link containing it) can join the room and see
+        this information. Share it only with the people you invite. Other members can observe and
+        keep what they see; Simustream cannot control that.
+      </p>
+
+      <h2>How room messages travel</h2>
+      <p>
+        Every room message is signed by its sender (BIP-340 Schnorr signatures) and encrypted with
+        AES-256-GCM under a key derived from the room code (HKDF-SHA-256). The room code itself is
+        never sent to a relay or a streaming service. Relays receive only the encrypted message and
+        an opaque topic ID, which is a separate one-way derivation of the room code.
+      </p>
+      <p>
+        To deliver messages without a server of its own, the extension's background process opens
+        secure WebSocket connections to several free public relays at once and publishes each
+        encrypted message to all of them:
+      </p>
+      <ul>
+        <li>
+          <strong>Nostr relays</strong> run by independent operators (individuals, small companies
+          and community projects). Messages are sent as ephemeral events, which relays forward to
+          current subscribers and do not store. Each event is signed with a throwaway transport key
+          that is unrelated to your room identity and changes every session.
+        </li>
+        <li>
+          <strong>Public MQTT brokers</strong> provided by MQTT software vendors and projects for
+          testing and light public use. Messages are sent at QoS 0 without the retain flag, so the
+          broker forwards them to current subscribers and does not keep them.
+        </li>
+      </ul>
+      <p>The configured relays in version 0.4.0 are:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Use</th>
+              <th>Protocol</th>
+              <th>Host</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Primary</td>
+              <td>Nostr</td>
+              <td><code>relay.agentry.com</code></td>
+            </tr>
+            <tr>
+              <td>Primary</td>
+              <td>Nostr</td>
+              <td><code>relay.ditto.pub</code></td>
+            </tr>
+            <tr>
+              <td>Primary</td>
+              <td>Nostr</td>
+              <td><code>nostrcity-club.fly.dev</code></td>
+            </tr>
+            <tr>
+              <td>Primary</td>
+              <td>Nostr</td>
+              <td><code>relay.snort.social</code></td>
+            </tr>
+            <tr>
+              <td>Primary</td>
+              <td>MQTT</td>
+              <td><code>public.cloud.shiftr.io</code></td>
+            </tr>
+            <tr>
+              <td>Primary</td>
+              <td>MQTT</td>
+              <td><code>broker.emqx.io</code> (port 8084)</td>
+            </tr>
+            <tr>
+              <td>Primary</td>
+              <td>MQTT</td>
+              <td><code>broker.hivemq.com</code> (port 8884)</td>
+            </tr>
+            <tr>
+              <td>Standby</td>
+              <td>Nostr</td>
+              <td><code>relay.aarpia.com</code></td>
+            </tr>
+            <tr>
+              <td>Standby</td>
+              <td>Nostr</td>
+              <td><code>testr.nymble.world</code></td>
+            </tr>
+            <tr>
+              <td>Standby</td>
+              <td>MQTT</td>
+              <td><code>test.mosquitto.org</code> (port 8081)</td>
+            </tr>
+            <tr>
+              <td>Standby</td>
+              <td>Nostr</td>
+              <td><code>relay.hackshed.dev</code></td>
+            </tr>
+            <tr>
+              <td>Standby</td>
+              <td>Nostr</td>
+              <td><code>relay.piazza.today</code></td>
+            </tr>
+            <tr>
+              <td>Standby</td>
+              <td>Nostr</td>
+              <td><code>nostr.chaima.info</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Primary relays are contacted whenever you are in a room. Standby relays are contacted only
+        while fewer than three primary relays are reachable. Future versions may change this list;
+        the list in the version you have installed is the one that applies.
+      </p>
+      <p>
+        Like any website you connect to, each relay you connect to, and the hosting and network
+        providers in between, can see your IP address, when you connect and disconnect, the opaque
+        topic ID, and the size and timing of encrypted messages. They cannot read names, titles,
+        playback positions or room membership. The publisher does not operate these relays, has no
+        agreement with their operators, and receives no data or logs from them. Each operator
+        handles connection data under its own terms and privacy policy.
+      </p>
+
+      <h2>Requests to streaming services</h2>
+      <p>
+        Simustream can run on YouTube from installation. On any other supported streaming site it
+        has no access until you allow it: Chrome asks the first time you press the Simustream button
+        on that site, and you can take the access away again in Chrome's extension settings. Where
+        it is allowed, it controls the video player that you already have open on your own account;
+        it does not make requests to streaming services on your behalf, with one exception: on
+        Crunchyroll, when the room host has turned on automatic intro or credits skipping, the
+        host's browser requests Crunchyroll's public skip-marker file from
+        <code>https://static.crunchyroll.com/skip-events/production/&lt;episodeId&gt;.json</code>.
+        The request omits cookies and referrer information, and the markers are kept in memory only.
+      </p>
+      <p>
+        On Netflix, Disney+ and Crunchyroll, a small script runs inside the page to call the page's
+        own video player (to read its position and to seek, play or pause). It has no access to
+        extension data or browser extension APIs and exposes nothing to the page.
+      </p>
+      <p>
+        Invite links contain the room code in the URL fragment (after <code>#</code>). Browsers do
+        not send the fragment to the website, and Simustream removes it from the address bar as the
+        page loads.
+      </p>
+
+      <h2>Purpose, retention, and sharing</h2>
+      <p>
+        The data described above is used only to run the room you create or join and to keep its
+        playback in sync. Simustream does not sell data, profile users, use data for advertising, or
+        collect analytics or telemetry.
+      </p>
+      <ul>
+        <li>On your device: as described under "Data stored on your device".</li>
+        <li>
+          Room members: room data is held in memory while the room runs and is not saved by
+          Simustream after it ends; members can still note or record what they saw.
+        </li>
+        <li>
+          Relays: ephemeral Nostr events and QoS 0 MQTT messages are forwarded and not stored by
+          design. A relay that does not follow these conventions could keep encrypted messages,
+          which it cannot read. Connection logs (IP addresses and times) are kept or discarded
+          according to each operator's own practices, which the publisher does not control.
+        </li>
+        <li>
+          Browser vendors, internet providers, VPN providers, network administrators and streaming
+          services process ordinary connection data under their own policies.
+        </li>
+      </ul>
+
+      <h2>Security and limitations</h2>
+      <p>
+        Messages are end-to-end encrypted between room members and signed by their sender, so relays
+        cannot read or forge them and one member cannot impersonate another. The room code is the
+        only secret: anyone who holds it can join. Host-only control and removing a viewer are
+        enforced by the members' own extensions, not by a server, so a person who has the code and
+        runs a modified client could rejoin or disrupt a room. To exclude someone, start a new room,
+        which has a new code. No software can guarantee absolute security.
+      </p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>You can avoid creating or joining rooms; nothing is sent until you do.</li>
+        <li>Use any display name, including a non-identifying one.</li>
+        <li>
+          <strong>Leave room</strong> in the panel stops all relay connections for that room and
+          deletes the saved session.
+        </li>
+        <li>
+          Removing the extension, or clearing its site data through the browser, deletes everything
+          it stored. Closing the browser clears session data, the diagnostic log included.
+        </li>
+        <li>
+          If you are worried a room code has spread further than intended, leave the room and start
+          a new one.
+        </li>
+      </ul>
+
+      <h2>Children, changes, and contact</h2>
+      <p>
+        Simustream is not directed to children. Viewers must satisfy each streaming service's and
+        the browser store's age and account requirements. Material changes will update this
+        effective date and, when the data flow changes, require renewed in-extension consent
+        (version 0.4.0 asks again for this reason).
+      </p>
+      <p>
+        For privacy or support questions, use the developer contact shown on Simustream's Chrome Web
+        Store listing.
+      </p>
+    </main>
+    <footer>
+      Simustream is independent and is not affiliated with, endorsed by, or sponsored by any
+      streaming service, relay operator or broker provider named in this policy.
+    </footer>
+  </body>
+</html>

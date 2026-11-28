@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Speed Presets for YouTube™ Privacy Policy</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      * { box-sizing: border-box; }
+      body { background: #17181a; color: #ececea; line-height: 1.65; margin: 0; }
+      main { margin: 0 auto; max-width: 760px; padding: 44px 24px 64px; }
+      header { border-bottom: 1px solid #3a3c40; padding-bottom: 24px; }
+      h1 { font-size: 32px; letter-spacing: -0.035em; line-height: 1.2; margin: 0 0 10px; }
+      h2 { font-size: 19px; line-height: 1.35; margin: 28px 0 10px; }
+      p, ul, dl { margin: 12px 0; }
+      ul { padding-left: 23px; }
+      li + li { margin-top: 8px; }
+      dt { font-weight: 650; margin-top: 12px; }
+      dd { margin: 4px 0 0; }
+      code { color: #f2c979; font-size: 0.92em; overflow-wrap: anywhere; }
+      .updated, footer { color: #a5a6a2; font-size: 13px; }
+      footer { border-top: 1px solid #3a3c40; margin-top: 32px; padding-top: 16px; }
+      @media (prefers-color-scheme: light) {
+        body { background: #f6f6f4; color: #222320; }
+        code { color: #7a4d00; }
+        .updated, footer { color: #5c5d59; }
+        header, footer { border-color: #d6d6d2; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Speed Presets for YouTube™ Privacy Policy</h1>
+        <p class="updated">Last updated November 27, 2026 · Extension version 1.7.0</p>
+        <p>
+          This extension customizes video playback on desktop YouTube. It processes
+          playback information on your device and saves your preferences in your
+          browser. It does not send that information to the developer or anyone else.
+        </p>
+      </header>
+
+      <section aria-labelledby="local-data">
+        <h2 id="local-data">Information used on your device</h2>
+        <ul>
+          <li>
+            <strong>Preferences and last-used speed:</strong> your speed presets,
+            starting-speed and navigation choices, tab-sync, autoplay, Shorts seek-bar, preview-label click-through and
+            experimental preview-history options,
+            default-theater, expanded-theater and search-bar preferences, the media-button skip option,
+            last-used playback speed, and a settings-format version are saved in
+            the extension's <code>chrome.storage.local</code> storage.
+          </li>
+          <li>
+            <strong>Current YouTube page and player:</strong> the page URL and video
+            identifier, player elements, layout dimensions, playback speed, position,
+            seekable ranges, and playback state are used
+            in memory to apply your preferences and recognize video navigation.
+            The extension does not save a history of URLs or watched videos.
+            While the experimental preview-history option is on, the addresses of the
+            playback reports that YouTube's page sends are also checked in memory, to
+            tell a hover preview's reports from the rest.
+          </li>
+          <li>
+            <strong>Playback interactions:</strong> keyboard, click, scroll, focus, navigation, and
+            media events are checked to handle playback shortcuts, search-bar visibility,
+            and media-button skips. The optional page-load autoplay blocker checks only
+            whether the page has had any click, tap, or key press (the browser's
+            user-activation state), not which one.
+            These events are not logged or transmitted.
+            Text typed into search, comments, or other editable fields is not
+            recorded; playback shortcuts are ignored in those fields.
+          </li>
+        </ul>
+        <p>
+          “Sync open YouTube tabs” shares the selected speed between tabs in the
+          same browser profile. It does not use Chrome Sync, a cloud account, or
+          cross-device synchronization.
+        </p>
+        <p>
+          The optional media-button mapping uses the browser's Media Session API.
+          It does not pair with Bluetooth devices, read their identities, or request
+          Bluetooth access. It receives only media commands routed to the page by
+          your browser and operating system. A page-facing script observes next/previous
+          handler registrations to preserve YouTube's controls when the option is off;
+          it receives only an enabled/disabled boolean, not access to extension storage.
+        </p>
+      </section>
+
+      <section aria-labelledby="sharing">
+        <h2 id="sharing">Collection, sharing, and limited use</h2>
+        <p>
+          The extension includes no analytics, advertising trackers, or remote crash
+          reporting and does not fetch player metadata. The extension does not send, sell,
+          or share your preferences, page information, or interactions with the
+          developer or third parties. The developer cannot remotely access this data.
+        </p>
+        <p>
+          Information is used only to provide the extension's playback controls,
+          in accordance with the Chrome Web Store User Data Policy, including its
+          Limited Use requirements. It is not used for advertising, profiling,
+          credit decisions, or any purpose unrelated to these controls.
+        </p>
+        <p>
+          YouTube, your browser, the extension store, and any websites you choose to
+          visit operate under their own privacy policies. This policy covers the
+          extension, not those services. Hosting a public copy of this policy may
+          involve the hosting provider's normal web access logs; the bundled copy
+          opens locally without contacting a website.
+        </p>
+      </section>
+
+      <section aria-labelledby="permissions">
+        <h2 id="permissions">Why these permissions are needed</h2>
+        <dl>
+          <dt><code>storage</code></dt>
+          <dd>Save your preferences and last-used speed locally and update tabs when speed sync is enabled.</dd>
+          <dt><code>scripting</code></dt>
+          <dd>
+            Register or remove two packaged, early-running page scripts when you
+            change their options: the autoplay blocker and the experimental
+            preview-history option. They run in the YouTube page so they can act before
+            YouTube's own scripts, and they have no access to extension storage or APIs.
+            Neither runs on any page while its option is off.
+          </dd>
+          <dt><code>https://www.youtube.com/*</code></dt>
+          <dd>
+            Find the video player, apply playback speeds, show speed feedback,
+            and optionally protect initial autoplay, show Shorts seeking, make preview promotion labels click-through,
+            keep hover previews out of watch history, expand theater mode, and map
+            next/previous media commands to seeking. Access covers this origin so
+            the controls also work when you navigate from the YouTube homepage
+            or search results to a video without a full page reload.
+          </dd>
+        </dl>
+        <p>No tabs, webNavigation, other-sites, or browser-history permission is requested. All executable extension code is packaged locally.</p>
+      </section>
+
+      <section aria-labelledby="retention">
+        <h2 id="retention">Retention and your choices</h2>
+        <p>
+          Preferences remain in your browser profile until you change them or
+          remove the extension. Uninstalling the extension clears its local
+          storage. Clearing ordinary browsing history does not clear these settings.
+          Page and interaction information is not retained as a log; it is used
+          only while the relevant page is active.
+        </p>
+        <p>
+          You can change preferences in the extension popup. Page-load autoplay
+          blocking is off by default. When enabled, fresh video loads, including
+          reloads, new tabs, and restored tabs, wait until you press Play. This
+          covers watch pages, live-stream and Clip links, and Shorts. Until
+          the page has had a click, tap, or key press, the extension refuses the
+          player's attempts to start, the same way a browser does when its own
+          autoplay blocking is on, so YouTube shows its normal thumbnail and Play
+          button. If a pre-roll ad tries to start, the extension returns the player
+          to YouTube's click-to-play screen; ads then play as usual once you press
+          Play. Nothing is muted, covered, or rewound. It does not change
+          YouTube's next-video Autoplay switch or block later in-page navigation,
+          and it does not prevent media buffering or downloads by the player.
+          This check stays in memory and does not record or transmit gestures.
+        </p>
+        <p>
+          The optional always-visible Shorts position slider is off by default.
+          It uses only finite-duration media with actual seekable ranges and
+          preserves the paused/playing state. Unavailable seeking is labeled
+          rather than fabricated. Using the slider counts as interacting with the
+          page, so it ends page-load protection without itself pressing Play.
+          No playback positions are stored as history.
+        </p>
+        <p>
+          Default theater mode, expanded theater mode, and 30-second media-button
+          skips are also off by default and can be turned on or off in the popup.
+          Default theater mode uses YouTube's own view control when opening a video,
+          without starting playback or preventing manual view changes. In expanded theater
+          mode the search bar can auto-hide at the top of the page and appear
+          when you scroll down or focus search. Disabling the
+          media-button option restores YouTube's latest registered track controls.
+        </p>
+        <p>
+          Preview-label click-through is off by default. When enabled, paid-promotion
+          disclosures on supported hover previews remain visible but allow pointer
+          input to reach the underlying video thumbnail. Disclosure links inside
+          an opened video and YouTube's watch-history recording remain unchanged.
+          This uses local styles and a saved preference, without recording clicks
+          or adding network requests.
+        </p>
+        <p>
+          Keeping previews out of watch history is experimental and off by default.
+          When enabled, the playback reports that YouTube's page sends for a hover
+          preview are stopped before they leave your browser, so the preview is not
+          reported to YouTube as something you watched. The extension recognizes
+          those reports by the preview player's playback identifier, in memory, and
+          does not store them or send them anywhere. Reports for videos you
+          open are not affected, and opening a video from its preview is reported
+          as a normal watch. The preview's video is still requested from YouTube,
+          so YouTube can tell that it was loaded. The option applies to YouTube
+          pages loaded after you change it. It depends on how YouTube reports
+          previews today and may stop working if YouTube changes that.
+        </p>
+      </section>
+
+      <section aria-labelledby="about">
+        <h2 id="about">About and contact</h2>
+        <p>
+          Speed Presets for YouTube™ is an independent extension. It is not
+          affiliated with, sponsored by, or endorsed by YouTube or Google.
+          For privacy questions, use the developer contact shown on the extension's
+          Chrome Web Store listing or the contact supplied by your distributor.
+        </p>
+      </section>
+
+      <footer>
+        YouTube is a trademark of Google LLC. Use of this trademark is subject to
+        Google Permissions.
+      </footer>
+    </main>
+  </body>
+</html>
